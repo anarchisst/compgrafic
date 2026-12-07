@@ -192,3 +192,16 @@ target_link_libraries(week14 PRIVATE OpenGL::GL glfw glm::glm)
 target_compile_definitions(week14 PRIVATE
     ASSET_DIR="${CMAKE_CURRENT_SOURCE_DIR}/week14/assets"
 )
+
+add_executable(week14-srs
+    week14-srs/main.cpp
+    external/glad/src/gl.c
+)
+
+target_include_directories(week14-srs PRIVATE external/glad/include external/stb)
+
+target_link_libraries(week14-srs PRIVATE OpenGL::GL glfw glm::glm)
+
+target_compile_definitions(week14-srs PRIVATE
+    ASSET_DIR="${CMAKE_CURRENT_SOURCE_DIR}/week14-srs/assets"
+)
